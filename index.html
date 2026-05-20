@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第4-8章传感器复习增强图文版</title>
+  <style>
+    :root {
+      --ink:#1f2933; --muted:#667085; --line:#d8e0ea; --bg:#f6f8fb; --panel:#fff;
+      --red:#c83e4d; --blue:#2364aa; --green:#247b5e; --gold:#b87918; --purple:#6c55a3; --teal:#267d8f;
+      --soft-red:#fff1f2; --soft-blue:#eef6ff; --soft-green:#effaf4; --soft-gold:#fff8e6; --soft-purple:#f5f1ff;
+      --shadow:0 10px 26px rgba(31,41,51,.08);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;line-height:1.55}
+    header{padding:34px 5vw 28px;background:linear-gradient(135deg,#fff,#edf6ff 48%,#f4fff7);border-bottom:1px solid var(--line)}
+    h1{margin:0 0 8px;font-size:30px;letter-spacing:0}
+    h2{font-size:22px;margin:0 0 12px;letter-spacing:0}
+    h3{font-size:17px;margin:0 0 8px;letter-spacing:0}
+    p{margin:8px 0}
+    main{padding:24px 5vw 56px}
+    section{max-width:1260px;margin:0 auto 24px}
+    .sub{max-width:1040px;color:var(--muted);font-size:15px}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+    .span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:16px}
+    .mini{font-size:13px;color:var(--muted)}
+    .pill{display:inline-block;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;background:#eef2f7;color:var(--muted);margin:0 6px 6px 0}
+    .weight{font-size:34px;font-weight:800;margin:0}
+    .red{color:var(--red)}.blue{color:var(--blue)}.green{color:var(--green)}.gold{color:var(--gold)}.purple{color:var(--purple)}.teal{color:var(--teal)}
+    .bar{height:12px;border-radius:999px;background:#edf2f7;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;border-radius:999px}
+    table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid var(--line);padding:8px 9px;vertical-align:top}th{background:#f0f4f8;text-align:left}
+    ul,ol{margin:8px 0 0 20px;padding:0}li{margin:4px 0}
+    .formula{font-family:Consolas,"Courier New",monospace;background:#102a43;color:#eff8ff;border-radius:8px;padding:9px 11px;margin:8px 0;overflow-x:auto;font-size:14px}
+    .note{border-left:4px solid var(--blue);background:var(--soft-blue);border-radius:0 8px 8px 0;padding:10px 12px;margin:10px 0}
+    .warn{border-left:4px solid var(--red);background:var(--soft-red);border-radius:0 8px 8px 0;padding:10px 12px;margin:10px 0}
+    .question{background:#fff9eb;border:1px solid #f3ce69;border-radius:8px;padding:10px 12px;margin:10px 0}
+    .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.node{border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 10px;font-weight:700;text-align:center;min-width:96px}.arrow{font-weight:800;color:var(--muted)}
+    figure{margin:0}.fig{border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px}.fig img{display:block;width:100%;height:150px;object-fit:contain;background:#fff}.fig.tall img{height:220px}.figcap{font-size:12px;color:var(--muted);margin-top:6px;text-align:center}
+    .chapter-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .compare td:first-child{font-weight:700}
+    @media (max-width:900px){.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}h1{font-size:24px}.fig img{height:180px}main{padding:18px 4vw 48px}}
+    @media print{body{background:#fff}.card{box-shadow:none;break-inside:avoid}section{break-inside:avoid}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>传感器原理与运用 第4-8章考纲版复习增强图文版</h1>
+  <p class="sub">本版在上一版基础上逐章加厚，并从课件 PDF 中提取关键结构图/电路图。结论先说：已覆盖第4-8章课件的主干重点和考纲高权重内容；为避免边角料干扰，复杂推导只保留考试常用结论、公式和分析入口。</p>
+</header>
+
+<main>
+  <section>
+    <h2>覆盖确认与复习优先级</h2>
+    <div class="grid">
+      <div class="card span-3"><h3 class="red">第四章 电阻式</h3><p class="weight red">20%</p><div class="bar"><i style="width:83%;background:var(--red)"></i></div><p class="mini">单章最重：应变效应、参数、动态特性、温度补偿、电桥分析。</p></div>
+      <div class="card span-3"><h3 class="blue">第五章 电感式</h3><p class="weight blue">10%</p><div class="bar"><i style="width:42%;background:var(--blue)"></i></div><p class="mini">理解分析占比高：变磁阻、差动变压器、电涡流。</p></div>
+      <div class="card span-3"><h3 class="green">第六至八章</h3><p class="weight green">24%</p><div class="bar"><i style="width:100%;background:var(--green)"></i></div><p class="mini">三章合计最高：电容、压电、霍尔要会横向比较。</p></div>
+      <div class="card span-3"><h3>覆盖口径</h3><p><span class="pill">填空</span><span class="pill">简答</span><span class="pill">综合分析</span></p><p class="mini">覆盖课件目录、重点图、核心公式、误差补偿和典型电路；不展开低频复杂推导。</p></div>
+      <div class="card span-12">
+        <table>
+          <tr><th>大纲项</th><th>记忆</th><th>理解分析</th><th>综合应用</th><th>提高扩展</th><th>合计</th><th>复习策略</th></tr>
+          <tr><td>第四章：电阻式</td><td>2%</td><td>0%</td><td>12%</td><td>6%</td><td><b>20%</b></td><td>重点练“桥路 + 补偿 + 输出变化”分析题。</td></tr>
+          <tr><td>第五章：电感</td><td>1%</td><td>4%</td><td>3%</td><td>2%</td><td><b>10%</b></td><td>重点讲清“磁路/互感/涡流导致电参数变化”。</td></tr>
+          <tr><td>第六-八章：电容、压电、霍尔</td><td>1%</td><td>4%</td><td>7%</td><td>6%</td><td><b>24%</b></td><td>按“定义-公式-误差-应用”做横向归纳。</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="chapter-head"><h2>第四章 电阻应变式传感器</h2><span class="pill red">本段最重要</span></div>
+    <div class="grid">
+      <div class="card span-7">
+        <h3>1. 工作原理主线</h3>
+        <div class="flow"><div class="node">力/压力/重量</div><span class="arrow">→</span><div class="node">弹性元件变形</div><span class="arrow">→</span><div class="node">应变片阻值变</div><span class="arrow">→</span><div class="node">电桥输出</div></div>
+        <div class="formula">R = ρL/A；ΔR/R = Kε</div>
+        <ul>
+          <li>金属电阻应变效应：金属丝受拉伸或压缩时，长度、截面积和电阻率变化，引起电阻变化。</li>
+          <li>金属应变片主要由几何尺寸变化产生电阻变化，K 近似与泊松比有关。</li>
+          <li>半导体应变片基于压阻效应，灵敏度高得多，但温漂、非线性和离散性更明显。</li>
+          <li>常用于力、力矩、压力、加速度、重量等测量。</li>
+        </ul>
+        <div class="question"><b>简答题写法：电阻应变式传感器为什么能测力？</b><br>
+          被测力先作用在弹性元件上，使弹性元件产生与力有关的微小变形；粘贴在弹性元件上的应变片随之受拉或受压，敏感栅长度、截面积和电阻率发生变化，引起电阻相对变化 ΔR/R；再用电桥把微小电阻变化转换为电压输出。因此输出电压能反映被测力、压力或重量的大小。</div>
+        <div class="question"><b>简答题写法：金属应变片和半导体应变片区别。</b><br>
+          金属应变片主要利用电阻应变效应，电阻变化主要来自导体几何尺寸变化，灵敏系数较小但稳定性较好；半导体应变片主要利用压阻效应，电阻率随应力显著变化，灵敏系数高，适合微小应变测量，但受温度影响大、线性和一致性较差。</div>
+      </div>
+      <div class="card span-5">
+        <div class="grid">
+          <figure class="fig span-6"><img src="review_assets/ch4_strain_p05_img1.png" alt="金属导线受力变形"><figcaption class="figcap">金属导线受拉：L 增大，A 减小</figcaption></figure>
+          <figure class="fig span-6"><img src="review_assets/ch4_strain_p12_img1.png" alt="回线式应变片"><figcaption class="figcap">回线式应变片结构</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="card span-6">
+        <h3>2. 应变片种类与参数</h3>
+        <table>
+          <tr><th>项目</th><th>高频考点</th></tr>
+          <tr><td>种类</td><td>丝式、箔式、半导体应变片；箔式可减小横向效应。</td></tr>
+          <tr><td>敏感栅材料</td><td>要求灵敏系数稳定、电阻温度系数小、工艺性好。</td></tr>
+          <tr><td>R0</td><td>未受力室温下的原始阻值，120Ω 常用。</td></tr>
+          <tr><td>绝缘电阻</td><td>敏感栅与基底间电阻，一般应很大。</td></tr>
+          <tr><td>灵敏系数 K</td><td>阻值相对变化与轴向应变之比。</td></tr>
+          <tr><td>允许电流</td><td>过大引起自热误差；静态约 25mA，动态可更高。</td></tr>
+          <tr><td>应变极限</td><td>衡量测量范围和过载能力。</td></tr>
+          <tr><td>滞后/零漂/蠕变</td><td>都与稳定性、胶层和内部应力有关。</td></tr>
+        </table>
+        <div class="question"><b>简答题写法：什么是横向效应，怎样减小？</b><br>
+          应变片除轴向应变会引起电阻变化外，垂直于轴向的横向应变也会引起电阻变化，这称为横向效应。它主要与敏感栅圆弧段有关，会使实际灵敏系数偏离标称值，造成测量误差。减小方法是采用箔式应变片、优化敏感栅结构，必要时进行修正。</div>
+      </div>
+      <div class="card span-6">
+        <h3>3. 横向效应与动态特性</h3>
+        <div class="grid">
+          <figure class="fig span-6"><img src="review_assets/ch4_transverse_p03_img2.png" alt="横向效应示意"><figcaption class="figcap">横向效应：直线段与圆弧段受力响应不同</figcaption></figure>
+          <figure class="fig span-6"><img src="review_assets/ch4_dynamic_p04_img2.png" alt="动态正弦应变波"><figcaption class="figcap">动态应变波经过栅长产生平均效应</figcaption></figure>
+        </div>
+        <div class="formula">正弦动态误差：e ≈ (π²/6)(lf/v)²</div>
+        <div class="formula">阶跃：tr ≈ 0.8l/v；工作频限 f ≈ 0.44v/l</div>
+        <p class="mini">答题句：栅长越长、频率越高，动态误差越大；动态测量宜选短栅长应变片。</p>
+        <div class="question"><b>简答题写法：为什么动态应变测量会有误差？</b><br>
+          动态应变以应变波形式在试件中传播，应变片不是测某一点，而是对栅长范围内的应变取平均。应变波通过基底、胶层和栅长需要时间，所以会产生幅值衰减和响应滞后。频率越高、栅长越长，误差越明显。</div>
+      </div>
+
+      <div class="card span-6">
+        <h3>4. 温度误差与补偿</h3>
+        <div class="formula">εt = [α/K + (βm - βg)]Δt</div>
+        <ul>
+          <li>误差源一：温度改变敏感栅电阻，形成附加应变。</li>
+          <li>误差源二：试件与敏感栅线膨胀系数不同，形成虚假应变。</li>
+          <li>桥路补偿：工作片测应变，补偿片不受力；两者置于同温度场并接相邻桥臂。</li>
+          <li>自补偿：选择式自补偿、双金属敏感栅自补偿。</li>
+        </ul>
+        <div class="question">完全补偿条件：两片温度相同、材料/参数相同、补偿块与试件材料相同、桥臂关系满足平衡。</div>
+        <div class="question"><b>简答题写法：补偿片法为什么能消除温度误差？</b><br>
+          工作片和补偿片采用相同应变片，并处于同一温度场。温度变化时，两片电阻产生近似相同的变化；但补偿片不承受机械应变，只反映温度影响。把两片接入电桥相邻桥臂后，温度引起的电阻变化对输出电压作用方向相反而互相抵消，机械应变只由工作片产生，所以输出只与被测应变有关。</div>
+      </div>
+      <div class="card span-6">
+        <figure class="fig tall"><img src="review_assets/ch4_temp_p09_img2.png" alt="温度补偿片法"><figcaption class="figcap">补偿片法：工作片与补偿片接入相邻桥臂</figcaption></figure>
+      </div>
+
+      <div class="card span-7">
+        <h3>5. 测量电桥与非线性补偿</h3>
+        <table>
+          <tr><th>桥路</th><th>输出近似</th><th>特点</th></tr>
+          <tr><td>单臂</td><td>Uo ≈ (U/4)(ΔR/R)</td><td>简单，灵敏度低，非线性/温漂明显。</td></tr>
+          <tr><td>半桥差动</td><td>Uo ≈ (U/2)(ΔR/R)</td><td>灵敏度提高 1 倍，无明显非线性，可温补。</td></tr>
+          <tr><td>全桥差动</td><td>Uo ≈ U(ΔR/R)</td><td>灵敏度为单臂 4 倍，适合高精度力传感器。</td></tr>
+          <tr><td>恒流源电桥</td><td>分母中 ΔR 被 4R 除</td><td>相对恒压源，非线性误差减小。</td></tr>
+          <tr><td>交流电桥</td><td>Z1Z4=Z2Z3</td><td>需电阻平衡 RR 比和电容平衡 RC 比；可减小直流放大零漂。</td></tr>
+        </table>
+        <div class="warn">设计注意：提高供桥电压可增大输出，但会引起应变片发热；课件指出一般电桥电压应低于 6V，并应设置调零与温度补偿。</div>
+        <div class="question"><b>简答题写法：为什么差动电桥优于单臂电桥？</b><br>
+          差动电桥把受拉和受压的应变片按相邻臂或相对臂接入桥路，使有用信号相加，温度等共同影响相互抵消。半桥差动灵敏度约为单臂 2 倍，全桥差动约为单臂 4 倍，同时可改善非线性并实现温度补偿，所以在应变式传感器中应用广泛。</div>
+      </div>
+      <div class="card span-5">
+        <div class="grid">
+          <figure class="fig span-12"><img src="review_assets/ch4_bridge_p05_img2.png" alt="直流电桥"><figcaption class="figcap">直流测量电桥</figcaption></figure>
+          <figure class="fig span-12"><img src="review_assets/ch4_bridge_p18_img2.png" alt="差动电桥"><figcaption class="figcap">半桥/全桥差动：灵敏度与补偿都更好</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="chapter-head"><h2>第五章 电感式传感器</h2><span class="pill blue">变磁阻 + 差动变压器 + 电涡流</span></div>
+    <div class="grid">
+      <div class="card span-4">
+        <h3>1. 磁路基础与变磁阻式</h3>
+        <div class="formula">磁路欧姆定律：Φ = NI/Rm</div>
+        <div class="formula">Rm ≈ 2δ/(μ0S0)，L = N²/Rm ≈ μ0N²S0/(2δ)</div>
+        <ul>
+          <li>气隙磁阻远大于铁芯磁阻，所以变气隙 δ 可显著改变 L。</li>
+          <li>L 与 δ 非线性；小位移时可线性近似。</li>
+          <li>测量范围、灵敏度和线性度相互矛盾，适合微小位移。</li>
+        </ul>
+        <div class="question"><b>简答题写法：变磁阻式电感传感器的工作原理。</b><br>
+          线圈和铁芯组成磁路，衔铁与被测位移相连。当衔铁移动时，空气隙 δ 改变；由于空气隙磁阻远大于铁芯磁阻，磁路总磁阻随 δ 明显变化。根据 L=N²/Rm，磁阻变化引起线圈电感变化，再由交流电桥、变压器式电桥或谐振电路转换为电压输出。</div>
+      </div>
+      <div class="card span-4">
+        <figure class="fig tall"><img src="review_assets/ch5_reluctance_p08_img2.png" alt="变磁阻结构"><figcaption class="figcap">变磁阻式结构：衔铁移动改变气隙</figcaption></figure>
+      </div>
+      <div class="card span-4">
+        <figure class="fig tall"><img src="review_assets/ch5_reluctance_p17_img2.png" alt="L-delta曲线"><figcaption class="figcap">L-δ 非线性特性</figcaption></figure>
+      </div>
+
+      <div class="card span-5">
+        <h3>2. 差动变压器式（LVDT）</h3>
+        <ul>
+          <li>把被测非电量转换为互感量变化；两个次级绕组反向串联。</li>
+          <li>衔铁居中：M1=M2，E2a=E2b，输出为零。</li>
+          <li>衔铁偏移：一个次级电势增大、另一个减小，差动输出随位移变化。</li>
+          <li>输出幅值反映位移大小；相位/极性反映位移方向。</li>
+          <li>一节式灵敏度高，三节式零点残余较小；常用二节式和三节式。</li>
+        </ul>
+        <div class="question">零点残余电压：零位移时仍有输出。原因包括次级绕组电气参数/几何尺寸不对称、磁性材料非线性、磁饱和和磁滞。</div>
+        <div class="question"><b>简答题写法：差动变压器如何判断位移大小和方向？</b><br>
+          初级线圈通交流激励后，在两个反向串联的次级线圈中产生感应电势。衔铁在中间位置时两次级感应电势相等，差动输出为零；衔铁向一侧移动时，一个次级互感增大、另一个减小，输出交流电压幅值随位移增大而增大。通过相敏检波可把输出极性与位移方向对应起来，因此既能测大小，也能判方向。</div>
+      </div>
+      <div class="card span-7">
+        <div class="grid">
+          <figure class="fig span-4"><img src="review_assets/ch5_lvdt_p03_img2.png" alt="差动变压器结构"><figcaption class="figcap">LVDT 结构</figcaption></figure>
+          <figure class="fig span-4"><img src="review_assets/ch5_lvdt_p08_img2.png" alt="LVDT输出曲线"><figcaption class="figcap">输出电压-位移曲线</figcaption></figure>
+          <figure class="fig span-4"><img src="review_assets/ch5_lvdt_p21_img2.png" alt="相敏检波"><figcaption class="figcap">相敏检波：判断大小和方向</figcaption></figure>
+        </div>
+        <p class="mini">测量电路高频点：差动整流电路可减小零点残余影响；相敏检波电路可判断位移大小和方向。</p>
+        <div class="question"><b>简答题写法：为什么要用相敏检波？</b><br>
+          差动变压器输出是交流量，单用交流电压表只能读出幅值，不能判断衔铁向上还是向下移动；同时输出中还可能含零点残余电压。相敏检波以激励电压为参考，把与参考同相和反相的信号转换为不同极性的直流输出，使输出的大小表示位移量，极性表示位移方向。</div>
+      </div>
+
+      <div class="card span-6">
+        <h3>3. 电涡流式传感器</h3>
+        <div class="flow"><div class="node">正弦激磁电流</div><span class="arrow">→</span><div class="node">交变磁场</div><span class="arrow">→</span><div class="node">金属涡流</div><span class="arrow">→</span><div class="node">线圈 Z 改变</div></div>
+        <div class="formula">Z = F(ρ, μ, r, f, x)</div>
+        <ul>
+          <li>保持其他参数不变，改变 x、ρ、μ 等任一参数，都可通过 Z 的变化实现测量。</li>
+          <li>涡流使线圈等效电阻增大、等效电感减小，Q 值下降。</li>
+          <li>涡流径向范围约为线圈外径的 1.8-2.5 倍；强度随距离 x 增大迅速减小。</li>
+          <li>贯穿深度：涡流强度降为表面强度 1/e 处的厚度。ρ 越大、μ 越小、f 越低，贯穿深度越大。</li>
+        </ul>
+        <div class="question"><b>简答题写法：电涡流传感器的工作原理。</b><br>
+          传感器线圈通以高频交变电流后，在周围产生交变磁场；靠近金属导体时，导体中感应出电涡流。根据楞次定律，电涡流产生的磁场反抗原磁场，使线圈等效阻抗发生变化。阻抗变化与被测体电阻率、磁导率、形状尺寸、激励频率以及线圈到导体的距离有关，因此测出线圈阻抗或 Q 值变化即可测位移、材料性质或缺陷。</div>
+      </div>
+      <div class="card span-6">
+        <div class="grid">
+          <figure class="fig span-6"><img src="review_assets/ch5_eddy_p02_img2.png" alt="电涡流原理"><figcaption class="figcap">线圈-导体系统</figcaption></figure>
+          <figure class="fig span-6"><img src="review_assets/ch5_eddy_p08_img3.png" alt="电涡流等效电路"><figcaption class="figcap">涡流短路环等效电路</figcaption></figure>
+          <figure class="fig span-6"><img src="review_assets/ch5_eddy_p15_img2.png" alt="涡流强度与距离"><figcaption class="figcap">涡流强度随距离迅速下降</figcaption></figure>
+          <figure class="fig span-6"><img src="review_assets/ch5_eddy_p18_img2.png" alt="定频调幅框图"><figcaption class="figcap">定频调幅测量电路</figcaption></figure>
+        </div>
+      </div>
+      <div class="card span-12">
+        <table>
+          <tr><th>类型</th><th>测量电路</th><th>典型应用</th><th>考试答题句</th></tr>
+          <tr><td>变磁阻式</td><td>交流电桥、变压器式电桥、谐振式</td><td>微小位移、压力</td><td>位移改变气隙，气隙改变磁阻，磁阻改变电感。</td></tr>
+          <tr><td>差动变压器式</td><td>差动整流、相敏检波</td><td>1-100mm 位移</td><td>幅值表大小，极性/相位表方向。</td></tr>
+          <tr><td>电涡流式</td><td>谐振、电桥、Q值测试</td><td>金属位移、探伤、转速、硬度</td><td>非接触、响应快、只适合导电体。</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="chapter-head"><h2>第六章 电容式传感器</h2><span class="pill green">C = εA/d 是全章钥匙</span></div>
+    <div class="grid">
+      <div class="card span-5">
+        <h3>1. 三种变换类型</h3>
+        <div class="formula">C = εA/d</div>
+        <table>
+          <tr><th>类型</th><th>改变</th><th>线性与应用</th></tr>
+          <tr><td>变极距型</td><td>d</td><td>灵敏度高，非线性明显；适合微位移。</td></tr>
+          <tr><td>变面积型</td><td>A</td><td>输出近似线性；适合较大位移和角位移。</td></tr>
+          <tr><td>变介质型</td><td>ε</td><td>适合厚度、液位、湿度、介质位置测量。</td></tr>
+        </table>
+        <div class="formula">变极距小位移：ΔC/C0 ≈ Δd/d0；S ≈ 1/d0</div>
+        <div class="question"><b>简答题写法：电容式传感器的基本原理。</b><br>
+          电容式传感器把被测非电量转换为电容量变化。平板电容 C=εA/d，只要保持其中两个参数不变、让被测量改变第三个参数，就能把位移、角度、厚度、液位、湿度等转换成 ΔC，再由测量电路转换成电压、电流或频率信号输出。</div>
+        <div class="question"><b>简答题写法：三种电容式传感器如何区分？</b><br>
+          变极距型改变极板间距离 d，灵敏度高但非线性明显，常用于微位移；变面积型改变极板重叠面积 A，输出线性较好，适合较大位移和角位移；变介质型改变介电常数 ε 或介质位置，适合厚度、液位、湿度等测量。</div>
+      </div>
+      <div class="card span-7">
+        <div class="grid">
+          <figure class="fig span-3"><img src="review_assets/ch6_cap_p04_img2.jpg" alt="平板电容"><figcaption class="figcap">平板电容</figcaption></figure>
+          <figure class="fig span-3"><img src="review_assets/ch6_cap_p07_img2.png" alt="变极距"><figcaption class="figcap">变极距型</figcaption></figure>
+          <figure class="fig span-3"><img src="review_assets/ch6_cap_p06_img3.png" alt="变面积"><figcaption class="figcap">变面积型</figcaption></figure>
+          <figure class="fig span-3"><img src="review_assets/ch6_cap_p10_img1.jpg" alt="变介质"><figcaption class="figcap">变介质型</figcaption></figure>
+        </div>
+      </div>
+      <div class="card span-6">
+        <h3>2. 优缺点与应用问题</h3>
+        <table>
+          <tr><th>优点</th><th>缺点/问题</th></tr>
+          <tr><td>结构简单、体积小、分辨率高</td><td>输出阻抗高，负载能力差。</td></tr>
+          <tr><td>温度稳定性好，本身发热小</td><td>初始电容小，寄生电容影响大。</td></tr>
+          <tr><td>动态响应好，可高频工作</td><td>边缘效应会降低灵敏度并产生非线性。</td></tr>
+          <tr><td>可非接触测量，有平均效应</td><td>静电引力、温度引起结构尺寸和介质变化。</td></tr>
+        </table>
+        <div class="question"><b>简答题写法：电容式传感器为什么容易受干扰？</b><br>
+          电容式传感器本身电容量通常只有 pF 级，输出阻抗高、负载能力弱；连接电缆、电路杂散电容以及极板与周围导体之间形成的寄生电容可能与传感器电容同量级，导致灵敏度下降、零点漂移和测量不稳定。因此常采用屏蔽、保护环、差动结构、短引线和高输入阻抗测量电路。</div>
+      </div>
+      <div class="card span-6">
+        <h3>3. 等效电路与边缘效应</h3>
+        <ul>
+          <li>低频：L、Rs 可忽略，Ce=C0+Cp，Re≈Rg。</li>
+          <li>高频：L、Rs 不可忽略，漏电影响可忽略，Re≈Rs。</li>
+          <li>保护环与定极板同心、绝缘且保持等电位，使工作区场强均匀。</li>
+        </ul>
+        <figure class="fig"><img src="review_assets/ch6_issues_p07_img2.png" alt="保护环"><figcaption class="figcap">保护环结构：克服边缘效应</figcaption></figure>
+        <div class="question"><b>简答题写法：什么是边缘效应，保护环怎样起作用？</b><br>
+          理想平板电容假设极板间电场均匀，但实际极板边缘电场会向外弯曲，造成边缘部分单位面积电容不同，这就是边缘效应。它会降低灵敏度并引入非线性。保护环与定极板同心、绝缘并保持等电位，使工作区电场更接近均匀，从而减小边缘效应。</div>
+      </div>
+      <div class="card span-12">
+        <h3>4. 测量电路图谱</h3>
+        <div class="grid">
+          <div class="span-3"><figure class="fig"><img src="review_assets/ch6_circuit_p03_img1.png" alt="运放电路"><figcaption class="figcap">运放式：可改善变极距非线性</figcaption></figure></div>
+          <div class="span-3"><figure class="fig"><img src="review_assets/ch6_circuit_p05_img2.png" alt="双T电桥"><figcaption class="figcap">二极管双T电桥</figcaption></figure></div>
+          <div class="span-3"><figure class="fig"><img src="review_assets/ch6_circuit_p10_img2.png" alt="脉冲宽度调制"><figcaption class="figcap">脉冲宽度调制</figcaption></figure></div>
+          <div class="span-3"><figure class="fig"><img src="review_assets/ch6_circuit_p15_img2.png" alt="变压桥"><figcaption class="figcap">变压式电桥</figcaption></figure></div>
+        </div>
+        <div class="formula">PWM：U0 = [(C1-C2)/(C1+C2)]U1；差动变极距：U0 = (Δd/d0)U1</div>
+        <div class="formula">变压桥：U0 = (Δd/d0)(U/2)</div>
+        <div class="question"><b>简答题写法：脉冲宽度调制电路为什么可获得线性输出？</b><br>
+          差动电容 C1、C2 分别控制两个充电时间 T1、T2，触发器输出脉冲宽度随电容变化而变化。经过低通滤波后，输出平均电压与 (C1-C2)/(C1+C2) 成正比。对差动变极距或变面积传感器，这个比值可化为 Δd/d0 或 ΔA/A，所以能得到与被测位移近似线性的直流输出。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="chapter-head"><h2>第七章 压电式传感器</h2><span class="pill purple">有源、动态、高阻抗</span></div>
+    <div class="grid">
+      <div class="card span-6">
+        <h3>1. 基础概念</h3>
+        <ul>
+          <li>压电效应：某些电介质受力变形时内部极化，表面产生异号电荷。</li>
+          <li>逆压电效应：在极化方向施加电场时材料产生变形，又称电致伸缩效应。</li>
+          <li>典型有源传感器：机械能直接转为电能。</li>
+          <li>适合动态力、冲击、振动、声学等；不适合长期静态测量，因为电荷会泄漏。</li>
+        </ul>
+        <div class="formula">石英：Qx = d11Fx；压电陶瓷：Q = d33F</div>
+        <div class="question"><b>简答题写法：压电式传感器的工作原理。</b><br>
+          压电式传感器利用压电材料的压电效应工作。当外力作用在压电材料上时，材料内部发生极化，在相对表面产生等量异号电荷，电荷量与作用力在一定范围内成正比；通过电荷放大器或电压放大器把电荷/电压信号取出，即可测量动态力、压力、振动和冲击等物理量。</div>
+        <div class="question"><b>简答题写法：为什么压电式传感器适合动态测量，不适合静态测量？</b><br>
+          压电元件产生的是电荷信号，传感器和测量电路都存在有限绝缘电阻，电荷会随时间泄漏。若被测力长期不变，输出信号会逐渐衰减，难以保持稳定；而动态力、冲击和振动不断改变作用状态，压电元件能持续产生变化信号，因此压电式传感器更适合动态测量。</div>
+      </div>
+      <div class="card span-6">
+        <h3>2. 材料与参数</h3>
+        <table>
+          <tr><th>材料/参数</th><th>要点</th></tr>
+          <tr><td>压电常数</td><td>衡量压电效应强弱，决定输出灵敏度。</td></tr>
+          <tr><td>弹性常数</td><td>影响固有频率和动态特性。</td></tr>
+          <tr><td>介电常数</td><td>影响压电元件固有电容。</td></tr>
+          <tr><td>机械耦合系数</td><td>衡量机电能量转换效率。</td></tr>
+          <tr><td>绝缘电阻</td><td>影响电荷泄漏和低频特性。</td></tr>
+          <tr><td>居里点</td><td>材料开始丧失压电特性的温度。</td></tr>
+        </table>
+        <div class="question"><b>简答题写法：石英晶体和压电陶瓷的特点。</b><br>
+          石英晶体是单晶体，转换精度高、线性范围宽、重复性好、固有频率高、稳定性好，适合精密测量；压电陶瓷是人工多晶材料，需经极化后才具有压电性，压电系数比石英大得多，因此灵敏度高，但稳定性一般不如石英。</div>
+      </div>
+      <div class="card span-12">
+        <div class="grid">
+          <figure class="fig span-3"><img src="review_assets/ch7_piezo_p05_img2.jpg" alt="压电材料分类"><figcaption class="figcap">压电材料：晶体、陶瓷、高分子</figcaption></figure>
+          <figure class="fig span-3"><img src="review_assets/ch7_piezo_p09_img2.jpg" alt="石英晶体轴"><figcaption class="figcap">石英晶体轴向特性</figcaption></figure>
+          <figure class="fig span-3"><img src="review_assets/ch7_piezo_p10_img2.jpg" alt="石英受力产生电荷"><figcaption class="figcap">石英纵向压电效应</figcaption></figure>
+          <figure class="fig span-3"><img src="review_assets/ch7_piezo_p13_img2.png" alt="压电陶瓷极化"><figcaption class="figcap">压电陶瓷极化后才具有压电性</figcaption></figure>
+        </div>
+      </div>
+      <div class="card span-7">
+        <h3>3. 等效电路与放大器</h3>
+        <div class="formula">Ca = εrε0A/d；Ua = Q/Ca</div>
+        <ul>
+          <li>可等效为电压源串联电容，或电荷源并联电容。</li>
+          <li>实际系统还要考虑电缆电容 Cc、放大器输入电阻 Ri、输入电容 Ci、泄漏电阻 Ra。</li>
+          <li>前置放大器作用：高输出阻抗变低输出阻抗；放大微弱信号。</li>
+          <li>电压放大器对电缆电容敏感；电荷放大器输出近似只由 Q 和 Cf 决定。</li>
+        </ul>
+        <div class="formula">电荷放大器高增益条件：Uo ≈ -Q/Cf</div>
+        <div class="question"><b>简答题写法：压电传感器为什么需要前置放大器？</b><br>
+          压电传感器内阻抗很高、输出电荷量小，直接接普通测量仪表会造成信号衰减和误差。前置放大器一方面把高输出阻抗变换为低输出阻抗，便于传输和后级处理；另一方面放大微弱信号。电荷放大器由于输出近似 Uo=-Q/Cf，受电缆电容影响较小，常用于压电传感器测量系统。</div>
+      </div>
+      <div class="card span-5">
+        <div class="grid">
+          <figure class="fig span-6"><img src="review_assets/ch7_equiv_p04_img2.png" alt="电压源等效"><figcaption class="figcap">电压源等效</figcaption></figure>
+          <figure class="fig span-6"><img src="review_assets/ch7_equiv_p05_img2.png" alt="电荷源等效"><figcaption class="figcap">电荷源等效</figcaption></figure>
+          <figure class="fig span-12"><img src="review_assets/ch7_equiv_p11_img2.png" alt="电荷放大器"><figcaption class="figcap">电荷放大器：输出约为 -Q/Cf</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="chapter-head"><h2>第八章 霍尔式传感器</h2><span class="pill teal">公式填空高频</span></div>
+    <div class="grid">
+      <div class="card span-6">
+        <h3>1. 霍尔效应形成过程</h3>
+        <div class="flow"><div class="node">控制电流 I</div><span class="arrow">+</span><div class="node">磁场 B</div><span class="arrow">→</span><div class="node">洛伦兹力</div><span class="arrow">→</span><div class="node">电荷积累</div><span class="arrow">→</span><div class="node">霍尔电势 UH</div></div>
+        <ul>
+          <li>载流导体置于磁场中，电流方向与磁场方向不一致时，两侧产生电动势。</li>
+          <li>平衡条件：洛伦兹力与霍尔电场力相等，eEH=evB。</li>
+          <li>霍尔传感器可测磁场、电流、位移、压力、振动等。</li>
+        </ul>
+        <div class="question"><b>简答题写法：霍尔效应如何产生？</b><br>
+          当通有控制电流的导体或半导体薄片置于磁场中，且电流方向与磁场方向不一致时，运动载流子受到洛伦兹力而向一侧偏转，使两侧积累异号电荷，形成横向电场。随着电荷积累，电场力逐渐增大，直到与洛伦兹力平衡，此时两侧形成稳定电势差，称为霍尔电势。</div>
+      </div>
+      <div class="card span-6">
+        <figure class="fig tall"><img src="review_assets/ch8_hall_p05_img2.jpg" alt="霍尔效应原理"><figcaption class="figcap">霍尔效应：I 与 B 共同作用产生横向电势</figcaption></figure>
+      </div>
+      <div class="card span-6">
+        <h3>2. 必背公式</h3>
+        <div class="formula">RH = 1/(ne)</div>
+        <div class="formula">UH = RH·I·B/d = KH·I·B</div>
+        <div class="formula">KH = RH/d；RH = ρμ</div>
+        <ul>
+          <li>霍尔电势与控制电流 I、磁感应强度 B 成正比。</li>
+          <li>灵敏度与霍尔常数成正比，与霍尔片厚度 d 成反比。</li>
+          <li>要求材料有较大电阻率和较大载流子迁移率，因此半导体适合制造霍尔片。</li>
+        </ul>
+        <div class="question"><b>简答题写法：为什么霍尔元件常用半导体材料？</b><br>
+          霍尔常数 RH=1/(ne)=ρμ，霍尔效应强弱与材料电阻率和载流子迁移率有关。金属虽然载流子迁移率较高，但电阻率很小，霍尔电势弱；绝缘体电阻率很高但载流子太少，导电性差。半导体兼具较大的电阻率和较高载流子迁移率，因此能获得较大的霍尔电势，适合制造霍尔元件。</div>
+      </div>
+      <div class="card span-6">
+        <h3>3. 参数与材料</h3>
+        <table>
+          <tr><th>参数</th><th>含义</th></tr>
+          <tr><td>额定控制电流</td><td>空气中产生 10°C 温升的控制电流。</td></tr>
+          <tr><td>额定功耗 P0</td><td>25°C 下允许通过元件的电流与电压乘积。</td></tr>
+          <tr><td>Ri / Ro</td><td>控制电流极间电阻 / 霍尔电极间电阻。</td></tr>
+          <tr><td>不等位电势 U0</td><td>无外磁场、有额定控制电流时霍尔电极间空载电势。</td></tr>
+          <tr><td>温度系数</td><td>霍尔电动势温度系数 α、内阻温度系数 β。</td></tr>
+        </table>
+        <p class="mini">常用材料：锗、硅、砷化铟、锑化铟。</p>
+        <div class="question"><b>简答题写法：不等位电势是什么，为什么是误差源？</b><br>
+          理想情况下，无外磁场时霍尔电极之间不应有输出电势。但由于霍尔电极位置不完全对称、材料不均匀或工艺误差，在额定控制电流下即使没有外磁场也可能出现空载电势，这就是不等位电势。它会叠加在霍尔输出上，造成零点误差，需要通过补偿或校准减小。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>逐章深度归纳补充</h2>
+    <div class="grid">
+      <div class="card span-12">
+        <h3 class="red">第四章 电阻式传感器：填空、简答、综合分析重点</h3>
+        <div class="grid">
+          <div class="span-4">
+            <h3>填空高频词</h3>
+            <ul>
+              <li>电阻应变式传感器把 <b>应变</b> 转换为 <b>电阻变化</b>。</li>
+              <li>金属应变片基于 <b>电阻应变效应</b>；半导体应变片基于 <b>压阻效应</b>。</li>
+              <li>电阻应变片常用参数：原始阻值、绝缘电阻、灵敏系数、允许电流、应变极限、机械滞后、零漂、蠕变。</li>
+              <li>温度补偿方法分为 <b>桥路补偿</b> 和 <b>应变片自补偿</b>。</li>
+              <li>差动电桥分为 <b>半桥差动</b> 和 <b>全桥差动</b>。</li>
+            </ul>
+          </div>
+          <div class="span-4">
+            <h3>重要公式</h3>
+            <div class="formula">R = ρL/A</div>
+            <div class="formula">ΔR/R = Kε</div>
+            <div class="formula">K = (ΔR/R)/ε；金属应变片 K ≈ 1 + 2μ</div>
+            <div class="formula">温度虚假应变：εt = [α/K + (βm - βg)]Δt</div>
+            <div class="formula">电桥平衡：R1R4 = R2R3</div>
+            <div class="formula">单臂：Uo≈(U/4)(ΔR/R)；半桥：Uo≈(U/2)(ΔR/R)；全桥：Uo≈U(ΔR/R)</div>
+          </div>
+          <div class="span-4">
+            <h3>综合分析抓手</h3>
+            <ol>
+              <li>先写被测量作用在弹性元件上，产生应变。</li>
+              <li>应变片随试件变形，电阻发生微小变化。</li>
+              <li>电桥把 ΔR/R 转换成 Uo。</li>
+              <li>若有温度影响，写敏感栅电阻温度系数和线膨胀系数不匹配。</li>
+              <li>若要求提高灵敏度或补偿，优先答半桥/全桥差动、补偿片法、调零。</li>
+            </ol>
+          </div>
+        </div>
+        <table>
+          <tr><th>可能简答题</th><th>答题要点</th></tr>
+          <tr><td>金属电阻应变效应</td><td>金属导体受拉或压时，长度、截面积、电阻率变化，导致电阻变化；在弹性范围内 ΔR/R 与应变近似成正比。</td></tr>
+          <tr><td>压阻效应</td><td>半导体材料受应力作用时，电阻率发生显著变化；半导体应变片灵敏度高，但温度误差和非线性更明显。</td></tr>
+          <tr><td>横向效应</td><td>垂直于应变片轴向的横向应变也会引起电阻变化，使实际灵敏系数改变；箔式应变片可减小横向效应。</td></tr>
+          <tr><td>零漂与蠕变</td><td>零漂：无机械应变时输出随时间变化；蠕变：恒定机械应变下输出随时间变化，多与基底、胶层和内部应力有关。</td></tr>
+          <tr><td>温度补偿片法</td><td>工作片受力，补偿片不受力；两片同材料、同温度场并接入相邻桥臂，使温度引起的电阻变化相互抵消。</td></tr>
+          <tr><td>差动电桥优点</td><td>有用信号叠加，温度等共同干扰抵消；半桥灵敏度约为单臂 2 倍，全桥约为单臂 4 倍，非线性更小。</td></tr>
+        </table>
+        <div class="note">第四章占 20%，综合应用比例高。复习时不要只背定义，一定要会解释“桥路为什么能输出、为什么要补偿、差动为什么更好”。</div>
+      </div>
+
+      <div class="card span-12">
+        <h3 class="blue">第五章 电感式传感器：原理、公式、优缺点和应用</h3>
+        <div class="grid">
+          <div class="span-4">
+            <h3>变磁阻式</h3>
+            <ul>
+              <li>输入量：位移、压力等。</li>
+              <li>中间量：衔铁移动使气隙 δ 改变。</li>
+              <li>输出量：磁阻 Rm 改变，线圈电感 L 改变。</li>
+              <li>优点：结构简单、灵敏度较高，适合微小位移。</li>
+              <li>缺点：L-δ 非线性，量程与线性度矛盾，受磁滞和温度影响。</li>
+            </ul>
+            <div class="formula">Rm = l/(μS)，Φ=NI/Rm，L=N²/Rm</div>
+            <div class="formula">变气隙近似：L≈μ0N²S0/(2δ)</div>
+          </div>
+          <div class="span-4">
+            <h3>差动变压器式</h3>
+            <ul>
+              <li>本质：互感式传感器，利用互感变化测位移。</li>
+              <li>结构：一个初级绕组、两个反向串联次级绕组、活动衔铁。</li>
+              <li>零位：两次级感应电势相等，输出为零。</li>
+              <li>偏移：一个次级电势增大，另一个减小，差动输出。</li>
+              <li>测量电路：差动整流可减小零点残余影响；相敏检波可判方向。</li>
+            </ul>
+            <div class="formula">U2 = E2a - E2b</div>
+            <div class="formula">输出幅值 → 位移大小；输出极性/相位 → 位移方向</div>
+          </div>
+          <div class="span-4">
+            <h3>电涡流式</h3>
+            <ul>
+              <li>依据：法拉第电磁感应定律和楞次定律。</li>
+              <li>线圈通高频交流，金属导体内产生电涡流。</li>
+              <li>电涡流反抗原磁场，使线圈等效阻抗变化。</li>
+              <li>优点：非接触、响应快、可在线检测。</li>
+              <li>缺点：只能测导电材料，输出受材料电阻率、磁导率、频率、距离等影响。</li>
+            </ul>
+            <div class="formula">Z = F(ρ, μ, r, f, x)</div>
+            <div class="formula">Q = ωLeq/Req；涡流使 Req↑、Leq↓、Q↓</div>
+          </div>
+        </div>
+        <table>
+          <tr><th>考点</th><th>容易写成简答的内容</th></tr>
+          <tr><td>磁路和电路类比</td><td>磁通势 F 类比电动势 E，磁通 Φ 类比电流 I，磁阻 Rm 类比电阻 R。</td></tr>
+          <tr><td>为什么变磁阻式适合微位移</td><td>气隙变化对磁阻影响大，小位移可引起明显电感变化；但位移过大时非线性增大。</td></tr>
+          <tr><td>零点残余电压</td><td>差动变压器零位移时仍有输出，原因是线圈参数/几何尺寸不对称、磁性材料非线性、磁饱和和磁滞。</td></tr>
+          <tr><td>电涡流贯穿深度</td><td>指涡流强度减小到表面强度 1/e 处的深度；ρ 越大、μ 越小、f 越低，贯穿深度越大。</td></tr>
+          <tr><td>电涡流应用</td><td>金属位移、转轴窜动、液位、涡流探伤、硬度连续测量、非接触转速测量。</td></tr>
+        </table>
+      </div>
+
+      <div class="card span-12">
+        <h3 class="green">第六章 电容式传感器：基础概念、公式、优缺点、应用</h3>
+        <div class="grid">
+          <div class="span-4">
+            <h3>填空与公式</h3>
+            <div class="formula">C = εA/d</div>
+            <div class="formula">变极距：C = C0/(1-Δd/d0)</div>
+            <div class="formula">小位移：ΔC/C0 ≈ Δd/d0；S≈1/d0</div>
+            <div class="formula">变介质：ΔC/C0 = (εr2-1)L/L0</div>
+            <div class="formula">PWM：U0=[(C1-C2)/(C1+C2)]U1</div>
+          </div>
+          <div class="span-4">
+            <h3>三类型对比</h3>
+            <table>
+              <tr><th>类型</th><th>特点</th></tr>
+              <tr><td>变极距</td><td>灵敏度最高，非线性明显，常用于微小位移。</td></tr>
+              <tr><td>变面积</td><td>输出线性较好，适合较大直线位移、角位移。</td></tr>
+              <tr><td>变介质</td><td>适合介质性质或位置变化，如厚度、液位、湿度。</td></tr>
+            </table>
+          </div>
+          <div class="span-4">
+            <h3>优缺点</h3>
+            <ul>
+              <li>优点：结构简单、体积小、分辨率高、动态响应好、可非接触测量、输入力小。</li>
+              <li>缺点：输出阻抗高、负载能力差、寄生电容影响大、易受外界干扰。</li>
+              <li>应用问题：边缘效应、静电引力、温度对结构尺寸和介电常数的影响。</li>
+            </ul>
+          </div>
+        </div>
+        <table>
+          <tr><th>可能简答题</th><th>答题要点</th></tr>
+          <tr><td>电容式传感器原理</td><td>使 ε、A、d 中某一量随被测非电量变化，电容量随之变化，再经测量电路输出电信号。</td></tr>
+          <tr><td>变极距为什么非线性</td><td>C 与 d 成反比，C=f(d) 不是直线；只有 Δd/d0 很小时才可线性近似。</td></tr>
+          <tr><td>边缘效应</td><td>极板边缘电场不均匀，使电容与理想值偏离，降低灵敏度并产生非线性；保护环可改善。</td></tr>
+          <tr><td>寄生电容影响</td><td>引线、电路杂散和周围导体形成 Cp，可能与传感器电容同量级，降低灵敏度和精度。</td></tr>
+          <tr><td>测量电路</td><td>运放式、二极管双T、脉冲宽度调制、变压式电桥；差动结构可改善线性和抗干扰。</td></tr>
+        </table>
+      </div>
+
+      <div class="card span-12">
+        <h3 class="purple">第七章 压电式传感器：简答重点和公式</h3>
+        <div class="grid">
+          <div class="span-4">
+            <h3>基础概念</h3>
+            <ul>
+              <li>压电效应：受力变形产生极化和表面电荷。</li>
+              <li>逆压电效应：施加电场产生机械变形。</li>
+              <li>压电式传感器是典型有源传感器。</li>
+              <li>适合动态力、冲击、振动、声学测量。</li>
+              <li>不适合长期静态测量，原因是电荷泄漏。</li>
+            </ul>
+          </div>
+          <div class="span-4">
+            <h3>公式</h3>
+            <div class="formula">石英纵向：Qx = d11Fx</div>
+            <div class="formula">压电陶瓷：Q = d33F</div>
+            <div class="formula">Ca = εrε0A/d</div>
+            <div class="formula">Ua = Q/Ca</div>
+            <div class="formula">电荷放大器：Uo≈-Q/Cf</div>
+          </div>
+          <div class="span-4">
+            <h3>材料与参数</h3>
+            <ul>
+              <li>石英：稳定性好、线性范围宽、重复性好、固有频率高。</li>
+              <li>压电陶瓷：极化后有压电性，压电系数大，灵敏度高。</li>
+              <li>高分子压电材料：柔性好，代表为聚偏氟乙烯。</li>
+              <li>特性参数：压电常数、弹性常数、介电常数、机械耦合系数、绝缘电阻、居里点。</li>
+            </ul>
+          </div>
+        </div>
+        <table>
+          <tr><th>可能简答题</th><th>答题要点</th></tr>
+          <tr><td>为什么需要前置放大器</td><td>压电传感器内阻抗高、输出能量小；前置放大器完成阻抗变换和信号放大。</td></tr>
+          <tr><td>电压放大器与电荷放大器</td><td>电压放大器结构简单但受电缆电容影响；电荷放大器输出主要由反馈电容决定，适合压电测量。</td></tr>
+          <tr><td>为什么适合动态测量</td><td>动态力持续产生变化电荷；静态力下电荷会通过有限绝缘电阻泄漏，输出逐渐衰减。</td></tr>
+        </table>
+      </div>
+
+      <div class="card span-12">
+        <h3 class="teal">第八章 霍尔式传感器：公式、概念、应用</h3>
+        <div class="grid">
+          <div class="span-4">
+            <h3>基础概念</h3>
+            <ul>
+              <li>霍尔效应：载流导体/半导体在磁场中产生横向电势。</li>
+              <li>霍尔电势由洛伦兹力导致载流子偏转形成。</li>
+              <li>控制电流 I 与磁感应强度 B 越大，霍尔电势越大。</li>
+              <li>霍尔片越薄，灵敏度越高。</li>
+            </ul>
+          </div>
+          <div class="span-4">
+            <h3>重要公式</h3>
+            <div class="formula">RH = 1/(ne)</div>
+            <div class="formula">UH = RHIB/d = KHIB</div>
+            <div class="formula">KH = RH/d</div>
+            <div class="formula">RH = ρμ</div>
+          </div>
+          <div class="span-4">
+            <h3>材料、参数、应用</h3>
+            <ul>
+              <li>材料要求：较大电阻率和较大载流子迁移率。</li>
+              <li>半导体适合制造霍尔片；常用材料有锗、硅、砷化铟、锑化铟。</li>
+              <li>参数：额定控制电流、额定功耗、输入电阻、输出电阻、不等位电势、温度系数、热阻。</li>
+              <li>应用：磁场、电流、位移、压力、加速度、振动测量。</li>
+            </ul>
+          </div>
+        </div>
+        <table>
+          <tr><th>可能简答题</th><th>答题要点</th></tr>
+          <tr><td>霍尔效应产生过程</td><td>载流子在磁场中受洛伦兹力偏转，两侧积累异号电荷，形成霍尔电场；电场力与洛伦兹力平衡后得到稳定霍尔电势。</td></tr>
+          <tr><td>为什么用半导体</td><td>霍尔常数 RH=ρμ，半导体兼有较大电阻率和较高迁移率，霍尔电势比金属更明显。</td></tr>
+          <tr><td>不等位电势</td><td>无外磁场时因电极不对称、材料不均匀等产生的空载电势，是零点误差来源。</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>横向比较与综合题模板</h2>
+    <div class="grid">
+      <div class="card span-7">
+        <table class="compare">
+          <tr><th>传感器</th><th>物理效应</th><th>输出变化</th><th>强项</th><th>警惕点</th></tr>
+          <tr><td>电阻应变式</td><td>应变效应/压阻效应</td><td>ΔR</td><td>力、压力、重量</td><td>温漂、桥路非线性、自热</td></tr>
+          <tr><td>变磁阻式</td><td>磁阻随气隙变化</td><td>ΔL</td><td>微小位移</td><td>L-δ 非线性，需相敏检波判方向</td></tr>
+          <tr><td>差动变压器</td><td>互感变化</td><td>差动交流电压</td><td>位移，精度和灵敏度高</td><td>零点残余电压</td></tr>
+          <tr><td>电涡流式</td><td>涡流反抗原磁场</td><td>线圈 Z、Q 变化</td><td>金属非接触检测</td><td>只适合导电体，受材料影响</td></tr>
+          <tr><td>电容式</td><td>C=εA/d</td><td>ΔC</td><td>微位移、高分辨率、非接触</td><td>寄生电容、边缘效应、高输出阻抗</td></tr>
+          <tr><td>压电式</td><td>压电效应</td><td>Q 或 U</td><td>动态力、冲击、振动</td><td>高阻抗、静态测量差</td></tr>
+          <tr><td>霍尔式</td><td>霍尔效应</td><td>UH</td><td>磁场、电流、位置</td><td>温度、不等位电势</td></tr>
+        </table>
+      </div>
+      <div class="card span-5">
+        <h3>综合题 5 句法</h3>
+        <ol>
+          <li>被测量是什么，先写清。</li>
+          <li>它使哪个结构量变化：应变、气隙、面积、介质、磁场等。</li>
+          <li>结构量引起哪个电参数变化：R/L/M/Z/C/Q/UH。</li>
+          <li>测量电路如何把它变成电压输出。</li>
+          <li>最后补误差和补偿：温度、非线性、寄生、零点残余、相敏检波、保护环、电荷放大器。</li>
+        </ol>
+        <div class="note">考前优先背“图旁边的流程”：看到结构图，能说出输入量、转换环节、输出量、误差源。</div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
