@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>第4-8章传感器复习增强图文版</title>
+  <title>第4-10章传感器复习增强图文版</title>
   <style>
     :root {
       --ink:#1f2933; --muted:#667085; --line:#d8e0ea; --bg:#f6f8fb; --panel:#fff;
@@ -45,8 +45,8 @@
 </head>
 <body>
 <header>
-  <h1>传感器原理与运用 第4-8章考纲版复习增强图文版</h1>
-  <p class="sub">本版在上一版基础上逐章加厚，并从课件 PDF 中提取关键结构图/电路图。结论先说：已覆盖第4-8章课件的主干重点和考纲高权重内容；为避免边角料干扰，复杂推导只保留考试常用结论、公式和分析入口。</p>
+  <h1>传感器原理与运用 第4-10章考纲版复习增强图文版</h1>
+  <p class="sub">本版在上一版基础上逐章加厚，并从课件 PDF 中提取关键结构图/电路图。结论先说：已覆盖第4-10章课件的主干重点和考纲高权重内容；第十章只纳入温标、温度测量分类和热电偶，截至热电偶，后续热电阻、压力、流量不纳入考试复习范围。</p>
 </header>
 
 <main>
@@ -56,13 +56,17 @@
       <div class="card span-3"><h3 class="red">第四章 电阻式</h3><p class="weight red">20%</p><div class="bar"><i style="width:83%;background:var(--red)"></i></div><p class="mini">单章最重：应变效应、参数、动态特性、温度补偿、电桥分析。</p></div>
       <div class="card span-3"><h3 class="blue">第五章 电感式</h3><p class="weight blue">10%</p><div class="bar"><i style="width:42%;background:var(--blue)"></i></div><p class="mini">理解分析占比高：变磁阻、差动变压器、电涡流。</p></div>
       <div class="card span-3"><h3 class="green">第六至八章</h3><p class="weight green">24%</p><div class="bar"><i style="width:100%;background:var(--green)"></i></div><p class="mini">三章合计最高：电容、压电、霍尔要会横向比较。</p></div>
-      <div class="card span-3"><h3>覆盖口径</h3><p><span class="pill">填空</span><span class="pill">简答</span><span class="pill">综合分析</span></p><p class="mini">覆盖课件目录、重点图、核心公式、误差补偿和典型电路；不展开低频复杂推导。</p></div>
+      <div class="card span-3"><h3 class="gold">第九章 光电</h3><p class="weight gold">14%</p><div class="bar"><i style="width:58%;background:var(--gold)"></i></div><p class="mini">光电效应、器件特性、编码器、光栅、CCD。</p></div>
+      <div class="card span-3"><h3 class="teal">第十章 热测量</h3><p class="weight teal">20%</p><div class="bar"><i style="width:83%;background:var(--teal)"></i></div><p class="mini">只考前三个课件，热电偶计算题明确高频。</p></div>
+      <div class="card span-3"><h3>覆盖口径</h3><p><span class="pill">填空</span><span class="pill">简答</span><span class="pill">综合分析</span><span class="pill">热电偶计算</span></p><p class="mini">覆盖课件目录、重点图、核心公式、误差补偿和典型电路；不展开低频复杂推导。</p></div>
       <div class="card span-12">
         <table>
           <tr><th>大纲项</th><th>记忆</th><th>理解分析</th><th>综合应用</th><th>提高扩展</th><th>合计</th><th>复习策略</th></tr>
           <tr><td>第四章：电阻式</td><td>2%</td><td>0%</td><td>12%</td><td>6%</td><td><b>20%</b></td><td>重点练“桥路 + 补偿 + 输出变化”分析题。</td></tr>
           <tr><td>第五章：电感</td><td>1%</td><td>4%</td><td>3%</td><td>2%</td><td><b>10%</b></td><td>重点讲清“磁路/互感/涡流导致电参数变化”。</td></tr>
           <tr><td>第六-八章：电容、压电、霍尔</td><td>1%</td><td>4%</td><td>7%</td><td>6%</td><td><b>24%</b></td><td>按“定义-公式-误差-应用”做横向归纳。</td></tr>
+          <tr><td>第九章：光电</td><td>2%</td><td>0%</td><td>7%</td><td>5%</td><td><b>14%</b></td><td>重点掌握外/内光电效应、器件特性、编码器/光栅/CCD 原理。</td></tr>
+          <tr><td>第十章：工业参数测量，限热力学测量</td><td>4%</td><td>0%</td><td>13%</td><td>3%</td><td><b>20%</b></td><td>只看温标、测温分类、热电偶；热电偶冷端补偿要会算。</td></tr>
         </table>
       </div>
     </div>
@@ -630,6 +634,265 @@
   </section>
 
   <section>
+    <div class="chapter-head"><h2>第九章 光电式传感器</h2><span class="pill gold">考纲 14%：概念 + 原理 + 器件对比</span></div>
+    <div class="grid">
+      <div class="card span-7">
+        <h3>1. 光电传感器总线索</h3>
+        <div class="flow"><div class="node">被测量</div><span class="arrow">→</span><div class="node">光量变化</div><span class="arrow">→</span><div class="node">光电效应</div><span class="arrow">→</span><div class="node">电信号</div></div>
+        <div class="formula">光子能量：ε = hν = hc/λ</div>
+        <ul>
+          <li>光电传感器把光能转换为电能，实现光信息到电信息的转换。</li>
+          <li>可直接测光强、照度、辐射温度、气体成分，也可间接测位移、速度、振动、尺寸、形状和工作状态。</li>
+          <li>系统一般由光源、光电探测器和检测电路组成，实际应用中要把光源与探测器匹配起来考虑。</li>
+          <li>优点：响应快、结构简单、非接触、可靠性高、便于自动检测。注意点：受环境光、光谱匹配、温度和暗电流影响。</li>
+        </ul>
+        <div class="question"><b>简答题写法：光电传感器为什么能测非电量？</b><br>
+          被测非电量可以直接或间接改变光通量、光强、光路、遮光面积、反射率或干涉条纹等光学量；光电器件再利用外光电效应、光电导效应或光生伏特效应，把光量变化转换为电流、电压或脉冲信号，因此可实现非电量测量。</div>
+      </div>
+      <div class="card span-5">
+        <div class="grid">
+          <figure class="fig span-6"><img src="review_assets/light_source_p02_img5.jpg" alt="电磁波谱"><figcaption class="figcap">光是电磁波的一小段，波长决定光子能量</figcaption></figure>
+          <figure class="fig span-6"><img src="review_assets/light_source_p15_img5.jpg" alt="LED驱动电路"><figcaption class="figcap">LED 使用时常需限流驱动</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="card span-6">
+        <h3>2. 光源：白炽、气体放电、LED、激光</h3>
+        <table>
+          <tr><th>光源</th><th>考点</th></tr>
+          <tr><td>白炽/卤钨</td><td>热辐射发光，光谱丰富，结构简单、成本低，可加滤色片得到窄带光。</td></tr>
+          <tr><td>气体放电</td><td>高压电离气体产生强光辐射，也称冷光源，光谱常为线光谱或带光谱。</td></tr>
+          <tr><td>LED</td><td>电致发光半导体器件，体积小、功耗低、寿命长、响应快，便于和集成电路匹配。</td></tr>
+          <tr><td>激光器</td><td>方向性强、单色性好、亮度高；半导体激光器体积小、效率高、寿命长。</td></tr>
+        </table>
+        <div class="question">填空高频：LED 伏安特性类似普通二极管，超过开启电压后电流急剧上升；激光二极管重要参数包括波长、阈值电流、工作电流、垂直/水平发散角、监控电流。</div>
+      </div>
+      <div class="card span-6">
+        <h3>3. 外光电效应：光电管与光电倍增管</h3>
+        <div class="formula">红限波长：λ0 = hc/A</div>
+        <ul>
+          <li>外光电效应：光照使电子逸出物体表面。光子能量必须大于逸出功 A。</li>
+          <li>入射光频率低于红限频率时，光再强也不能激发电子；高于红限频率时，光越强，逸出电子数越多。</li>
+          <li>光电管参数：饱和光电流 IH、饱和电压 Ub、截止电压 Ua、暗电流、伏安特性。</li>
+          <li>光电倍增管：光阴极发射光电子，电子逐级轰击倍增极，产生二次电子发射，获得很高增益，适合微弱光检测。</li>
+        </ul>
+        <div class="grid">
+          <figure class="fig span-6"><img src="review_assets/external_photo_p02_img5.jpg" alt="光电管结构"><figcaption class="figcap">光电管：阴极受光发射光电子</figcaption></figure>
+          <figure class="fig span-6"><img src="review_assets/external_photo_p10_img5.jpg" alt="光电倍增管结构"><figcaption class="figcap">光电倍增管：逐级倍增，适合弱光</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="card span-6">
+        <h3>4. 内光电效应：光敏电阻、光敏二极管、光电池</h3>
+        <ul>
+          <li>内光电效应分为光电导效应和光生伏特效应。</li>
+          <li>光电导效应：半导体受光产生电子-空穴对，电导增强，光越强阻值越低；典型器件是光敏电阻。</li>
+          <li>光敏电阻无极性，可加直流或交流；暗电阻越大、亮电阻越小，灵敏度越高。</li>
+          <li>光生伏特效应：光照 PN 结产生电子-空穴对，在内电场作用下形成光电流或光生电势；典型器件有光敏二极管、光敏晶体管、光电池。</li>
+          <li>光敏二极管通常反向偏置，光照越强，反向光电流越大；光敏晶体管有内部电流放大，输出比二极管大，但速度和线性一般较差。</li>
+        </ul>
+        <div class="question"><b>简答题写法：光敏电阻与光敏二极管的区别。</b><br>
+          光敏电阻基于光电导效应，光照使半导体电阻减小，本质上是无极性的电阻器件；光敏二极管基于光生伏特效应，PN 结受光产生光生载流子，通常在反向偏置下工作，输出光电流。前者结构简单、灵敏度高但响应较慢，后者响应快、线性较好，适合光电检测电路。</div>
+      </div>
+      <div class="card span-6">
+        <div class="grid">
+          <figure class="fig span-6"><img src="review_assets/internal_photo_p04_img5.jpg" alt="光敏电阻工作电路"><figcaption class="figcap">光敏电阻：光照使电阻下降</figcaption></figure>
+          <figure class="fig span-6"><img src="review_assets/internal_photo_p16_img5.jpg" alt="光敏二极管"><figcaption class="figcap">光敏二极管：PN 结受光产生光电流</figcaption></figure>
+          <figure class="fig span-6"><img src="review_assets/internal_photo_p25_img5.jpg" alt="光生电子空穴对"><figcaption class="figcap">光生伏特效应：内电场分离载流子</figcaption></figure>
+          <figure class="fig span-6"><img src="review_assets/internal_photo_p27_img5.jpg" alt="光电池光照特性"><figcaption class="figcap">光电池的光照特性</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="card span-6">
+        <h3>5. 光电编码器</h3>
+        <table>
+          <tr><th>类型</th><th>重点</th></tr>
+          <tr><td>绝对式编码器</td><td>码盘上有多条同心码道，输出自然二进制或格雷码，能给出角度绝对值；停电后恢复仍能反映当前位置。</td></tr>
+          <tr><td>增量式编码器</td><td>输出脉冲，计数脉冲数得到转角增量；结构简单、分辨率高，但停电会丢失累计脉冲，需零位和记忆措施。</td></tr>
+          <tr><td>方向判别</td><td>两路脉冲相差 90°；P1 超前 P2 与 P2 超前 P1 分别表示正反转，可控制可逆计数器加减。</td></tr>
+        </table>
+        <div class="question">综合分析抓手：码盘随轴转动，透光/遮光变化使光敏元件输出脉冲；脉冲数表示位移或转角，脉冲频率可表示转速，相位先后可判断方向。</div>
+      </div>
+      <div class="card span-6">
+        <div class="grid">
+          <figure class="fig span-6"><img src="review_assets/encoder_grating_p05_img5.jpg" alt="绝对式编码盘"><figcaption class="figcap">绝对式编码盘：码道数对应二进制位数</figcaption></figure>
+          <figure class="fig span-6"><img src="review_assets/encoder_grating_p08_img5.jpg" alt="增量式方向判别"><figcaption class="figcap">增量式编码器：两路信号相差 90°</figcaption></figure>
+          <figure class="fig span-12"><img src="review_assets/encoder_grating_p08_img6.jpg" alt="正反转波形"><figcaption class="figcap">相位超前/滞后用于判断正反转</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="card span-6">
+        <h3>6. 光栅与莫尔条纹</h3>
+        <div class="formula">栅距：W = a + b；常取 a = b</div>
+        <div class="formula">莫尔条纹间距：BH = W / [2sin(θ/2)] ≈ W/θ（θ 很小时）</div>
+        <ul>
+          <li>两块栅距相同的光栅叠合，并形成很小夹角 θ，会出现明暗相间的莫尔条纹。</li>
+          <li>光栅每移动一个栅距 W，莫尔条纹移动一个条纹间距 BH。</li>
+          <li>θ 越小，BH 越大，相当于把微小位移放大，提高测量灵敏度。</li>
+          <li>莫尔条纹有误差平均效应，可减小个别刻线误差对整体测量的影响。</li>
+        </ul>
+        <div class="question"><b>简答题写法：莫尔条纹为什么适合精密位移测量？</b><br>
+          莫尔条纹把光栅一个栅距的微小移动转换为较宽条纹的移动，具有位移放大作用；条纹移动方向可反映光栅运动方向；光电元件接收的是多条刻线共同调制后的光强，因此对个别刻线误差有平均抵消作用，所以适合精密位移测量。</div>
+      </div>
+      <div class="card span-6">
+        <div class="grid">
+          <figure class="fig span-6"><img src="review_assets/encoder_grating_p12_img5.jpg" alt="两光栅形成莫尔条纹"><figcaption class="figcap">两光栅小夹角叠合形成莫尔条纹</figcaption></figure>
+          <figure class="fig span-6"><img src="review_assets/encoder_grating_p14_img5.jpg" alt="莫尔条纹参数"><figcaption class="figcap">莫尔条纹间距与栅距、夹角有关</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="card span-7">
+        <h3>7. CCD 图像传感器</h3>
+        <ul>
+          <li>CCD 即电荷耦合器件，以电荷转移为核心，可完成光电转换、信息存储、延时和输出。</li>
+          <li>基本功能：信号电荷的产生、存储、传输和输出。</li>
+          <li>CCD 可看作排列起来的 MOS 电容阵列；一个 MOS 电容器就是一个光敏单元，对应一个像素点。</li>
+          <li>光照使半导体产生电子-空穴对，光生电子被势阱收集，电荷量反映光强和图像明暗。</li>
+          <li>三相 CCD 用相位差为 1/3 周期的时钟脉冲控制势阱深浅，使信号电荷按确定方向转移。</li>
+        </ul>
+        <div class="formula">电信号注入时：Q = ID·Δt</div>
+        <table>
+          <tr><th>类型</th><th>特点</th></tr>
+          <tr><td>线阵 CCD</td><td>一列光敏单元，常用于尺寸、位置和扫描测量。</td></tr>
+          <tr><td>行传输面阵</td><td>有效光敏面积大、转移快，但结构复杂，易拖影。</td></tr>
+          <tr><td>帧传输面阵</td><td>有暂存区，可减小拖影，但面积约增大一倍。</td></tr>
+          <tr><td>行间传输面阵</td><td>感光区与暂存区相间排列，图像清晰，应用较多，但结构复杂。</td></tr>
+        </table>
+      </div>
+      <div class="card span-5">
+        <div class="grid">
+          <figure class="fig span-6"><img src="review_assets/ccd_p04_img1.jpg" alt="CCD MOS光敏单元"><figcaption class="figcap">CCD 的 MOS 光敏单元</figcaption></figure>
+          <figure class="fig span-6"><img src="review_assets/ccd_p11_img1.jpg" alt="CCD电荷转移"><figcaption class="figcap">三相脉冲控制电荷转移</figcaption></figure>
+          <figure class="fig span-12"><img src="review_assets/ccd_p18_img1.jpg" alt="线阵CCD结构"><figcaption class="figcap">线阵 CCD：光敏区、转移栅和移位寄存器</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="chapter-head"><h2>第十章 温度测量与热电偶</h2><span class="pill teal">考纲 20%：只考热力学测量前三讲</span></div>
+    <div class="grid">
+      <div class="card span-6">
+        <h3>1. 温标与换算</h3>
+        <p>温标是温度数值表示的标准。现在常用摄氏温标、华氏温标和热力学温标。</p>
+        <div class="formula">T = t + 273.15；t = T - 273.15</div>
+        <div class="formula">F = 1.8t + 32；t = 5(F - 32)/9</div>
+        <div class="formula">T = 5(F - 32)/9 + 273.15</div>
+        <ul>
+          <li>摄氏温标：1 标准大气压下冰水混合物为 0°C，水沸点为 100°C。</li>
+          <li>热力学温标：以绝对零度为 0K，水三相点为 273.16K，单位值与摄氏度一致。</li>
+          <li>填空注意：热力学温度用 T 表示，单位 K；摄氏温度用 t 表示，单位 °C。</li>
+        </ul>
+      </div>
+      <div class="card span-6">
+        <h3>2. 接触式与非接触式测温</h3>
+        <table>
+          <tr><th>类型</th><th>原理</th><th>优点</th><th>不足</th></tr>
+          <tr><td>接触式</td><td>感温元件与对象接触，达到热平衡后温度相等。</td><td>结构简单、可靠、精度高、稳定性好、价格低。</td><td>有热惯性和测量滞后，可能干扰温度场，不适合运动、有毒、腐蚀或超高温对象。</td></tr>
+          <tr><td>非接触式</td><td>利用物体热辐射能量随温度变化而变化。</td><td>不干扰温度场，可测高温、运动物体、腐蚀/有毒介质和表面温度。</td><td>精度较低，受发射率、距离、环境和光路影响，使用较复杂。</td></tr>
+        </table>
+        <div class="grid">
+          <figure class="fig span-4"><img src="review_assets/temp_methods_p04_img3.jpg" alt="红外测温"><figcaption class="figcap">非接触式红外测温</figcaption></figure>
+          <figure class="fig span-4"><img src="review_assets/temp_methods_p07_img3.jpg" alt="双金属片"><figcaption class="figcap">固体膨胀式：双金属片弯曲</figcaption></figure>
+          <figure class="fig span-4"><img src="review_assets/temp_methods_p09_img3.jpg" alt="压力式温度计"><figcaption class="figcap">气体膨胀式压力温度计</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="card span-7">
+        <h3>3. 热电偶工作原理</h3>
+        <div class="flow"><div class="node">两种导体 A/B</div><span class="arrow">+</span><div class="node">两端温度不同</div><span class="arrow">→</span><div class="node">接触电势</div><span class="arrow">+</span><div class="node">温差电势</div><span class="arrow">→</span><div class="node">热电势 E</div></div>
+        <ul>
+          <li>热电偶由两种不同导体或半导体组成闭合回路。</li>
+          <li>测温端也叫工作端、热端，置于被测介质中；自由端也叫参考端、冷端。</li>
+          <li>回路热电势由接触电势和温差电势组成。接触电势取决于材料性质和接点温度；温差电势来自同一导体两端温度不同。</li>
+          <li>分度表是在参考端 0°C 条件下建立的热电势和工作端温度的对应关系。</li>
+        </ul>
+        <div class="question"><b>简答题写法：热电偶为什么能测温？</b><br>
+          两种不同导体组成闭合回路，当两个接点温度不同时，由于不同材料自由电子密度不同会在接触处产生接触电势，同时同一导体两端温度不同会产生温差电势，二者共同形成回路热电势。热电势大小只与热电极材料和两端温度有关，通过分度表可由热电势确定测量端温度。</div>
+      </div>
+      <div class="card span-5">
+        <div class="grid">
+          <figure class="fig span-6"><img src="review_assets/thermocouple_p01_img3.jpg" alt="热电效应示意"><figcaption class="figcap">热电偶：热端 T、冷端 T0 形成热电势</figcaption></figure>
+          <figure class="fig span-6"><img src="review_assets/thermocouple_p02_img4.jpg" alt="接触电势"><figcaption class="figcap">接触电势来自电子扩散</figcaption></figure>
+          <figure class="fig span-12"><img src="review_assets/thermocouple_p07_img4.jpg" alt="热电势组成"><figcaption class="figcap">总热电势包含接触电势和温差电势</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="card span-6">
+        <h3>4. 热电偶基本定律</h3>
+        <table>
+          <tr><th>定律</th><th>答题要点</th></tr>
+          <tr><td>均质导体定律</td><td>由同一种均质材料组成的闭合回路，即使各处温度不同，也不会产生热电势；热电偶必须用两种不同材料。</td></tr>
+          <tr><td>中间导体定律</td><td>在热电偶回路中接入第三种导体，只要第三导体两端温度相同，不影响总热电势。这解释了仪表和导线接入的条件。</td></tr>
+          <tr><td>中间温度定律</td><td>同一热电偶在两端温度 T、T0 间的热电势，等于 T 到 Tn 与 Tn 到 T0 热电势之和，是冷端修正和分度表换算的基础。</td></tr>
+          <tr><td>标准电极定律</td><td>若两种导体分别与标准电极组成热电偶的热电势已知，则可求它们相互组成热电偶的热电势。</td></tr>
+        </table>
+      </div>
+      <div class="card span-6">
+        <h3>5. 热电偶材料、结构与应用</h3>
+        <ul>
+          <li>材料要求：热电势大，E-t 关系接近线性，物理化学性能稳定，易加工，复现性好，互换性好。</li>
+          <li>常用标准热电偶：铂铑30-铂铑6、铂铑10-铂、镍铬-镍硅、镍铬-铜镍等。</li>
+          <li>普通型热电偶：由热电极、绝缘套管、保护管和接线盒组成，工业应用最多。</li>
+          <li>铠装热电偶：热容量小、动态响应快、机械强度高、挠性好，可用于复杂装置。</li>
+          <li>薄膜热电偶：热接点小、热容量小、响应极快，适合微小面积表面温度和动态温度测量。</li>
+        </ul>
+        <div class="grid">
+          <figure class="fig span-4"><img src="review_assets/thermocouple_p18_img3.jpg" alt="普通热电偶"><figcaption class="figcap">普通型热电偶</figcaption></figure>
+          <figure class="fig span-4"><img src="review_assets/thermocouple_p19_img3.jpg" alt="铠装热电偶"><figcaption class="figcap">铠装热电偶</figcaption></figure>
+          <figure class="fig span-4"><img src="review_assets/thermocouple_p20_img3.jpg" alt="薄膜热电偶"><figcaption class="figcap">薄膜热电偶</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="card span-7">
+        <h3>6. 热电偶冷端补偿与计算题</h3>
+        <div class="formula">分度表默认：EAB(t,0) 表示冷端为 0°C 时，热端 t°C 的热电势</div>
+        <div class="formula">冷端不是 0°C：EAB(t,t0) = EAB(t,0) - EAB(t0,0)</div>
+        <div class="formula">已测得电势 E测 = EAB(t,t0)：先算 EAB(t,0)=E测 + EAB(t0,0)，再查表求 t</div>
+        <ol>
+          <li>看清题目给的是“测得热电势 E测”还是“要求输出热电势”。</li>
+          <li>查分度表得到冷端温度对应的 EAB(t0,0)。</li>
+          <li>若求真实温度：把冷端修正值加回去，EAB(t,0)=E测+EAB(t0,0)，再查表或线性插值。</li>
+          <li>若求仪表输出：用 E测=EAB(t,0)-EAB(t0,0)。</li>
+          <li>冷端为 0°C 时不需要修正，直接查分度表。</li>
+        </ol>
+        <div class="question"><b>计算模板示例。</b><br>
+          例：某 K 型热电偶测得 E测=38.560mV，冷端 t0=30°C。查分度表 E(30,0)=1.203mV。则 E(t,0)=38.560+1.203=39.763mV。再查 K 型分度表，39.763mV 约对应 971°C 左右。答题时写清“加冷端修正值，再查表”。</div>
+        <div class="warn">考试容易错：冷端不为 0°C 时，不是直接用测得电势查表；必须先换算成冷端 0°C 的等效热电势。</div>
+      </div>
+      <div class="card span-5">
+        <div class="grid">
+          <figure class="fig span-12"><img src="review_assets/thermocouple_p08_img3.jpg" alt="热电偶冷端补偿计算"><figcaption class="figcap">课件中的冷端补偿计算提示</figcaption></figure>
+          <figure class="fig span-6"><img src="review_assets/thermocouple_p25_img3.jpg" alt="冷端补偿线路"><figcaption class="figcap">参考端温度修正与补偿方式</figcaption></figure>
+          <figure class="fig span-6"><img src="review_assets/thermocouple_p28_img3.jpg" alt="补偿电桥"><figcaption class="figcap">补偿电桥：自动补偿冷端变化</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="card span-6">
+        <h3>7. 补偿导线与参考端处理</h3>
+        <ul>
+          <li>补偿导线用于把热电偶参考端延伸到温度较稳定的位置，便于接入显示仪表或控制仪表。</li>
+          <li>补偿导线由廉价金属制成，在 0-100°C 范围内与所配热电偶具有相同热电特性。</li>
+          <li>参考端处理方法：0°C 恒温法、参考端温度修正法、补偿电桥法。</li>
+          <li>补偿电桥法：用不平衡电桥产生补偿电压，使其等于 EAB(t0,0)，自动抵消冷端温度不为 0°C 或变化造成的误差。</li>
+        </ul>
+        <div class="question"><b>简答题写法：为什么要使用补偿导线？</b><br>
+          工程现场热电偶通常较短，而显示仪表常放在远离现场的位置。若直接用普通导线连接，参考端位置和材料变化会引入误差。补偿导线在规定温度范围内与对应热电偶具有相同热电特性，可把参考端延伸到温度稳定处，同时降低成本，便于冷端补偿和远距离传输。</div>
+      </div>
+      <div class="card span-6">
+        <h3>8. 热电偶串联、并联和温差测量</h3>
+        <ul>
+          <li>热电偶串联或并联一般要求同一分度号，且参考端处于同一温度。</li>
+          <li>正向串联：输出热电势叠加，可提高灵敏度，适合微弱温度信号。</li>
+          <li>反向串联：可测两点温差。</li>
+          <li>并联：可用于测量平均温度。</li>
+        </ul>
+        <figure class="fig tall"><img src="review_assets/thermocouple_p30_img3.jpg" alt="热电偶串并联"><figcaption class="figcap">热电偶串联、反向串联和并联应用</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <h2>横向比较与综合题模板</h2>
     <div class="grid">
       <div class="card span-7">
@@ -642,6 +905,9 @@
           <tr><td>电容式</td><td>C=εA/d</td><td>ΔC</td><td>微位移、高分辨率、非接触</td><td>寄生电容、边缘效应、高输出阻抗</td></tr>
           <tr><td>压电式</td><td>压电效应</td><td>Q 或 U</td><td>动态力、冲击、振动</td><td>高阻抗、静态测量差</td></tr>
           <tr><td>霍尔式</td><td>霍尔效应</td><td>UH</td><td>磁场、电流、位置</td><td>温度、不等位电势</td></tr>
+          <tr><td>光电式</td><td>外光电/光电导/光生伏特效应</td><td>I、U、脉冲、图像电荷</td><td>非接触、响应快、可测位移/转速/图像</td><td>环境光、光谱匹配、暗电流、温度</td></tr>
+          <tr><td>光栅/编码器</td><td>遮光计数、莫尔条纹</td><td>脉冲数、相位、条纹数</td><td>角位移、直线位移、转速、方向</td><td>停电丢脉冲、安装夹角、信号整形</td></tr>
+          <tr><td>热电偶</td><td>热电效应</td><td>热电势 E</td><td>宽温区、结构简单、工业测温</td><td>冷端补偿、分度表、材料匹配、补偿导线</td></tr>
         </table>
       </div>
       <div class="card span-5">
